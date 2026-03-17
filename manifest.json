@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Scholar Index Helper",
+  "version": "1.0.0",
+  "description": "在学术网站上自动显示文献的期刊影响因子、分区信息、SCI/SSCI/EI收录状态等学术评价指标",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://scholar.google.com/*",
+    "https://scholar.google.com.hk/*",
+    "https://pubmed.ncbi.nlm.nih.gov/*",
+    "https://www.webofscience.com/*",
+    "https://cnki.net/*",
+    "https://www.cnki.net/*",
+    "https://wanfangdata.com.cn/*",
+    "https://www.wanfangdata.com.cn/*",
+    "https://api.crossref.org/*",
+    "https://doaj.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://scholar.google.com/*",
+        "https://scholar.google.com.hk/*"
+      ],
+      "js": ["utils/content-utils.js", "content/google-scholar.js"],
+      "css": ["css/index-badge.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://pubmed.ncbi.nlm.nih.gov/*"
+      ],
+      "js": ["utils/content-utils.js", "content/pubmed.js"],
+      "css": ["css/index-badge.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.webofscience.com/*"
+      ],
+      "js": ["utils/content-utils.js", "content/wos.js"],
+      "css": ["css/index-badge.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://cnki.net/*",
+        "https://www.cnki.net/*"
+      ],
+      "js": ["utils/content-utils.js", "content/cnki.js"],
+      "css": ["css/index-badge.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://wanfangdata.com.cn/*",
+        "https://www.wanfangdata.com.cn/*"
+      ],
+      "js": ["utils/content-utils.js", "content/wanfang.js"],
+      "css": ["css/index-badge.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["css/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

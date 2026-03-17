@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholar Index Helper - 设置</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="options-container">
+        <header class="options-header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="title-section">
+                    <h1>Scholar Index Helper</h1>
+                    <p>学术文献索引分级助手 - 设置</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="options-content">
+            <section class="settings-section">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    显示设置
+                </h2>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">显示影响因子 (IF)</span>
+                            <span class="setting-desc">在期刊信息中显示影响因子数值</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showIF" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">显示 JCR 分区</span>
+                            <span class="setting-desc">显示期刊的JCR分区等级（Q1-Q4）</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showJCR" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">显示中科院分区</span>
+                            <span class="setting-desc">显示期刊的中科院分区等级（1区-4区）</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showCAS" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">显示 CCF 分区</span>
+                            <span class="setting-desc">显示期刊的CCF分区等级（A/B/C类）</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showCCF" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">显示收录索引</span>
+                            <span class="setting-desc">显示期刊的SCI/SSCI/EI收录状态</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showIndex" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">紧凑模式</span>
+                            <span class="setting-desc">使用更紧凑的显示样式</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="compactMode">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                    网站设置
+                </h2>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Google Scholar</span>
+                            <span class="setting-desc">在Google Scholar搜索结果中显示索引信息</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableGoogleScholar" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">PubMed</span>
+                            <span class="setting-desc">在PubMed搜索结果和文章页面显示索引信息</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enablePubmed" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">Web of Science</span>
+                            <span class="setting-desc">在Web of Science搜索结果中显示索引信息</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableWos" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">CNKI 知网</span>
+                            <span class="setting-desc">在中国知网搜索结果中显示索引信息</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableCnki" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label">万方数据</span>
+                            <span class="setting-desc">在万方数据搜索结果中显示索引信息</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableWanfang" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    关于
+                </h2>
+                <div class="settings-card about-card">
+                    <div class="about-info">
+                        <p><strong>版本:</strong> 1.0.0</p>
+                        <p><strong>开发者:</strong> Scholar Index Helper Team</p>
+                        <p class="about-desc">
+                            Scholar Index Helper 是一款帮助科研人员在浏览学术文献时快速获取期刊索引分级信息的浏览器插件。
+                            支持显示影响因子、JCR分区、中科院分区以及SCI/SSCI/EI收录状态等关键学术评价指标。
+                        </p>
+                    </div>
+                    <div class="about-links">
+                        <a href="#" class="about-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="#" class="about-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            反馈问题
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button id="saveBtn" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    保存设置
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    重置默认
+                </button>
+            </div>
+        </main>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

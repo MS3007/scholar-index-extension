@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholar Index Helper</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="title-section">
+                <h1>Scholar Index Helper</h1>
+                <span class="version">v1.0.0</span>
+            </div>
+        </header>
+
+        <main class="popup-content">
+            <section class="status-section">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">运行中</span>
+                </div>
+            </section>
+
+            <section class="quick-settings">
+                <h2>显示设置</h2>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>影响因子 (IF)</span>
+                        <input type="checkbox" id="showIF" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>JCR 分区</span>
+                        <input type="checkbox" id="showJCR" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>中科院分区</span>
+                        <input type="checkbox" id="showCAS" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>CCF 分区</span>
+                        <input type="checkbox" id="showCCF" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>收录索引 (SCI/SSCI/EI)</span>
+                        <input type="checkbox" id="showIndex" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>紧凑模式</span>
+                        <input type="checkbox" id="compactMode">
+                        <span class="switch"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="site-settings">
+                <h2>网站启用</h2>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>Google Scholar</span>
+                        <input type="checkbox" id="enableGoogleScholar" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>PubMed</span>
+                        <input type="checkbox" id="enablePubmed" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>Web of Science</span>
+                        <input type="checkbox" id="enableWos" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>CNKI 知网</span>
+                        <input type="checkbox" id="enableCnki" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch-label">
+                        <span>万方数据</span>
+                        <input type="checkbox" id="enableWanfang" checked>
+                        <span class="switch"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="search-section">
+                <h2>期刊查询</h2>
+                <div class="search-box">
+                    <input type="text" id="journalSearch" placeholder="输入期刊名称或ISSN...">
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="searchResult" class="search-result"></div>
+            </section>
+        </main>
+
+        <footer class="popup-footer">
+            <button id="optionsBtn" class="footer-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                更多设置
+            </button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

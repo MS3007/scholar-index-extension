@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图标生成工具 - Scholar Index Helper</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: #f5f7fa;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .icon-item {
+            text-align: center;
+        }
+
+        .icon-item canvas {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .icon-item p {
+            color: #666;
+            font-size: 12px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .instructions {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Scholar Index Helper - 图标生成工具</h1>
+
+        <div class="icon-row">
+            <div class="icon-item">
+                <canvas id="icon16" width="16" height="16"></canvas>
+                <p>16x16</p>
+                <button onclick="downloadIcon(16)">下载 PNG</button>
+            </div>
+            <div class="icon-item">
+                <canvas id="icon48" width="48" height="48"></canvas>
+                <p>48x48</p>
+                <button onclick="downloadIcon(48)">下载 PNG</button>
+            </div>
+            <div class="icon-item">
+                <canvas id="icon128" width="128" height="128"></canvas>
+                <p>128x128</p>
+                <button onclick="downloadIcon(128)">下载 PNG</button>
+            </div>
+        </div>
+
+        <button onclick="downloadAll()">下载所有图标</button>
+
+        <div class="instructions">
+            <h3>使用说明</h3>
+            <ol>
+                <li>点击上方按钮下载所需尺寸的图标</li>
+                <li>将下载的图标文件重命名为对应名称（如 icon16.png）</li>
+                <li>将图标文件放入插件的 icons 文件夹中</li>
+                <li>重新加载插件即可看到新图标</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 128;
+
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, 24 * scale);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(64 * scale, 24 * scale);
+            ctx.lineTo(24 * scale, 46 * scale);
+            ctx.lineTo(64 * scale, 68 * scale);
+            ctx.lineTo(104 * scale, 46 * scale);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.lineWidth = 8 * scale;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(24 * scale, 78 * scale);
+            ctx.lineTo(64 * scale, 100 * scale);
+            ctx.lineTo(104 * scale, 78 * scale);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 6 * scale;
+            ctx.beginPath();
+            ctx.moveTo(24 * scale, 62 * scale);
+            ctx.lineTo(64 * scale, 84 * scale);
+            ctx.lineTo(104 * scale, 62 * scale);
+            ctx.stroke();
+        }
+
+        function init() {
+            const sizes = [16, 48, 128];
+            sizes.forEach(size => {
+                const canvas = document.getElementById('icon' + size);
+                drawIcon(canvas, size);
+            });
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById('icon' + size);
+            const link = document.createElement('a');
+            link.download = 'icon' + size + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function downloadAll() {
+            [16, 48, 128].forEach((size, index) => {
+                setTimeout(() => {
+                    downloadIcon(size);
+                }, index * 500);
+            });
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
