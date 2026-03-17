@@ -1,5 +1,4 @@
 # Scholar Index Helper
-
 一款功能完善的谷歌浏览器插件，在学术网站上自动显示文献的期刊影响因子、分区信息、SCI/SSCI/EI收录状态等学术评价指标。
 
 ## 功能特点
@@ -103,12 +102,6 @@ scholar-index-helper/
    - 管理插件设置
    - 提供期刊查询功能
 
-### 数据来源
-
-- 内置期刊数据库：包含常用期刊的基本信息
-- CrossRef API：用于查询期刊ISSN信息
-- 估算数据：对于未收录期刊，提供估算的索引信息（会标注"估算"）
-
 ## 开发指南
 
 ### 环境要求
@@ -191,10 +184,3 @@ MIT License
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 创建 Pull Request
-
-## 联系方式
-
-如有问题或建议，请通过以下方式联系：
-
-- 提交 GitHub Issue
-- 发送邮件至：support@example.com
